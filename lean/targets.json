@@ -24,6 +24,30 @@
           "value": "这一精确公式将确定所有至少有两个部的完全多部图的全局联盟划分的最大块数，并给出至少两个完全图不交并的普通联盟数。"
         }
       },
+      "review": {
+        "boundary_cases": "The formula index one is always feasible, and a minimum size of one forces that choice. The index equal to the number of parts is admitted exactly when each part is at least that large. The case of two parts and all equal part sizes is retained along with the rest of the original family.",
+        "correspondence": {
+          "conclusion": "The largest admissible number of partition blocks equals the largest value of the explicit expression in Proposition 6. Each maximum must belong to its defining set and dominate every other value of that set.",
+          "correspondence": "A dependent pair labels a vertex by its part and its position in that part. The fibers of a surjective label map give the blocks, and a distinct partner makes the union meet all parts. The formula sums over the first chosen number of parts using zero based indices.",
+          "definitions": "The closed neighborhood definition of domination and the same vertex set convention for the complement are on page two. Definitions 1 and 2 on page three fix the coalition and partition rules. Page four identifies global domination with meeting every part in the family under study.",
+          "hypotheses": "The number of parts is an integer at least two. Each part has positive integer size, and the parts are listed in nonincreasing order. These assumptions exactly match the natural number inequalities used by the target.",
+          "reviewer": "site-review-et2W0OrTGXR3qNMjsk_gCw-pvTMJAM_mZcSJWKhY_54",
+          "scope": "The target covers the full range of Conjecture 54. Observation 5 and Theorem 7 settle the two and three part cases. Corollary 18 identifies the equivalent ordinary coalition formulation on disjoint unions of at least two cliques.",
+          "source_statement": "In Section 7 on page 29 of arXiv version four, Conjecture 54 asks for equality with the lower bound of Proposition 6 for every complete multipartite graph with at least two parts. The page six remark after Theorem 7 states the same question."
+        },
+        "dependencies": "The target imports Mathlib for natural numbers, finite indices and sums, sets, and greatest elements. Its mathematical interpretation uses the source definitions and the transversal criterion. Proposition 6 supplies the cited lower bound, and Corollary 18 supplies the alternate formulation.",
+        "domains": "All vertex sets are finite dependent sums of finite sets. All positive integer input sizes and feasible indices can be represented as natural numbers. Neither equal sizes nor singleton parts are excluded.",
+        "evidence": {
+          "audit_sha256": "6c72b4b98e454c769ad80d19662c4874063cf31f8075f9a2f27b631c784c78df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46f184b4feab9685b94bfff6dcb73d174d0bc223c9b5339aa9ecc86a1dff3b92"
+        },
+        "nonvacuity": "The vertex set has at least two nonempty parts. One part versus the union of the remaining parts gives a two block global coalition partition. The formula has a value at index one. The partition sizes are bounded by the number of vertices, and the formula indices form a finite set.",
+        "preparer": "site-publication-f4ffb768f02224fd8bf595bad3124b35112e7635",
+        "reviewer": "site-review-et2W0OrTGXR3qNMjsk_gCw-pvTMJAM_mZcSJWKhY_54",
+        "source_sha256": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca",
+        "target_digest": "6197f699783753cfe5cca371419f075009b2cbee96d81c9c00ffc7076c0f7583"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -37,7 +61,7 @@
         "revision": "f4ffb768f02224fd8bf595bad3124b35112e7635",
         "sha256": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6197f699783753cfe5cca371419f075009b2cbee96d81c9c00ffc7076c0f7583"
     }
   }
