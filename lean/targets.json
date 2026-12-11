@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015429-4CA0-GlobalCoalitionNumbersOfCompleteMultipartiteGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $m\\ge 2$ and every sequence of integers $n_1\\ge \\cdots\\ge n_m\\ge 1$, let $G=K_{n_1,\\ldots,n_m}$ be the complete multipartite graph with those part sizes. The conjecture asserts that\n$$\n\\operatorname{GC}(G)=\n\\max_{\\substack{1\\le t\\le m\\\\ t\\le n_m}}\n\\left(t+\\sum_{i=1}^{t}(n_i-t+1)\\right),\n$$\nwhere the maximum is taken over integers $t$.",
+          "title": "Global coalition numbers of complete multipartite graphs",
+          "value": "An exact formula would determine the largest global coalition partitions for all complete multipartite graphs with at least two parts and yield the ordinary coalition numbers of disjoint unions of at least two complete graphs."
+        },
+        "zh": {
+          "statement": "任取整数 $m\\ge 2$ 和整数序列 $n_1\\ge \\cdots\\ge n_m\\ge 1$，记 $G=K_{n_1,\\ldots,n_m}$ 为各部大小依次为这些数的完全多部图。猜想断言\n$$\n\\operatorname{GC}(G)=\n\\max_{\\substack{1\\le t\\le m\\\\ t\\le n_m}}\n\\left(t+\\sum_{i=1}^{t}(n_i-t+1)\\right),\n$$\n其中最大值对满足条件的整数 $t$ 取。",
+          "title": "完全多部图的全局联盟数",
+          "value": "这一精确公式将确定所有至少有两个部的完全多部图的全局联盟划分的最大块数，并给出至少两个完全图不交并的普通联盟数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Nazli Besharati",
+          "Doost Ali Mojdeh",
+          "Mohammad Reza Samadzadeh"
+        ],
+        "locator": "Global coalitions in graphs, arXiv preprint version 4, Section 7, Conjecture 54, page 29.",
+        "path": "README.md",
+        "prior_credit": "Anholcer, Besharati, Mojdeh and Samadzadeh state the conjecture in the fourth arXiv version. They prove the general lower bound, determine the bipartite and tripartite cases, and give the reduction via graph complementation.",
+        "revision": "f4ffb768f02224fd8bf595bad3124b35112e7635",
+        "sha256": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca"
+      },
+      "state": "preparing",
+      "target_digest": "6197f699783753cfe5cca371419f075009b2cbee96d81c9c00ffc7076c0f7583"
+    }
+  }
 }
