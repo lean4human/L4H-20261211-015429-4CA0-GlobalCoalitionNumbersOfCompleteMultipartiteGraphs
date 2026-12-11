@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $m\\ge 2$ and every sequence of integers $n_1\\ge \\cdots\\ge n_m\\ge 1$",
+      "id": "part-sizes",
+      "lean_fragment": "  ∀ (m : ℕ) (partSize : Fin m → ℕ),\n    2 ≤ m →\n    (∀ i : Fin m, 1 ≤ partSize i) →\n    (∀ i j : Fin m, i ≤ j → partSize j ≤ partSize i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $G=K_{n_1,\\ldots,n_m}$ be the complete multipartite graph with those part sizes.",
+      "id": "complete-multipartite-vertices",
+      "lean_fragment": "let Vertex : Type := Σ i : Fin m, Fin (partSize i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ dominates a graph on $V(G)$ if every vertex lies in $S$ or has a neighbor in $S$. It is globally dominating in $G$ if it dominates both $G$ and its complement $\\overline G$ on the same vertex set. For this family, a set is globally dominating exactly when it meets every part.",
+      "id": "global-domination",
+      "lean_fragment": "let isTransversal : Set Vertex → Prop := fun A =>\n      ∀ i : Fin m, ∃ x : Fin (partSize i), (⟨i, x⟩ : Vertex) ∈ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A global coalition partition is a partition of $V(G)$ into nonempty classes",
+      "id": "nonempty-partition",
+      "lean_fragment": "let partitionSizes : Set ℕ :=\n      {k | ∃ blockOf : Vertex → Fin k,\n        Function.Surjective blockOf ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two disjoint vertex sets form a global coalition if neither is globally dominating and their union is globally dominating. A global coalition partition is a partition of $V(G)$ into nonempty classes in which each class forms a global coalition with some other class of the same partition.",
+      "id": "coalition-partners",
+      "lean_fragment": "∀ a : Fin k,\n          ¬ isTransversal {v | blockOf v = a} ∧\n          ∃ b : Fin k, b ≠ a ∧\n            isTransversal ({v | blockOf v = a} ∪ {v | blockOf v = b})}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\max_{\\substack{1\\le t\\le m\\\\ t\\le n_m}}",
+      "id": "feasible-formula-indices",
+      "lean_fragment": "{r | ∃ t : ℕ, 1 ≤ t ∧ t ≤ m ∧ (∀ i : Fin m, t ≤ partSize i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(t+\\sum_{i=1}^{t}(n_i-t+1)\\right)",
+      "id": "formula-summands",
+      "lean_fragment": "r = t + Finset.sum\n          ((Finset.univ : Finset (Fin m)).filter (fun i => i.val < t))\n          (fun i => partSize i - t + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\ge 2$ and every sequence of integers $n_1\\ge \\cdots\\ge n_m\\ge 1$, let $G=K_{n_1,\\ldots,n_m}$ be the complete multipartite graph with those part sizes. The conjecture asserts that\n$$\n\\operatorname{GC}(G)=\n\\max_{\\substack{1\\le t\\le m\\\\ t\\le n_m}}\n\\left(t+\\sum_{i=1}^{t}(n_i-t+1)\\right),\n$$\nwhere the maximum is taken over integers $t$.",
+      "id": "equality-of-attained-maxima",
+      "lean_fragment": "∃ maximum : ℕ, IsGreatest partitionSizes maximum ∧ IsGreatest boundValues maximum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4ffb768f02224fd8bf595bad3124b35112e7635",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the full conjectured equality. It represents global domination by meeting every part and partitions by the nonempty fibers of a map onto the block labels. It asks for a common attained maximum of the eligible partition sizes and the values in the published lower bound.",
+      "credit": "Marcin Anholcer, Nazli Besharati, Doost Ali Mojdeh and Mohammad Reza Samadzadeh state Conjecture 54 in the fourth version of Global coalitions in graphs. They prove the general lower bound in Proposition 6, settle the bipartite and tripartite cases in Observation 5 and Theorem 7, and give the reduction to ordinary coalition numbers in Corollary 18.",
+      "motivation": "Finding the largest global coalition partition of a complete multipartite graph would determine how much splitting is possible when each block needs a partner to dominate both the graph and its complement. The same formula would determine the ordinary coalition number of a disjoint union of at least two nonempty complete graphs.",
+      "statement": "For every integer $m\\ge 2$ and every sequence of integers $n_1\\ge \\cdots\\ge n_m\\ge 1$, let $G=K_{n_1,\\ldots,n_m}$ be the complete multipartite graph with those part sizes. The conjecture asserts that\n$$\n\\operatorname{GC}(G)=\n\\max_{\\substack{1\\le t\\le m\\\\ t\\le n_m}}\n\\left(t+\\sum_{i=1}^{t}(n_i-t+1)\\right),\n$$\nwhere the maximum is taken over integers $t$.",
+      "title": "Global coalition numbers of complete multipartite graphs"
+    },
+    "zh": {
+      "contribution": "Lean 命题用与每个部相交表达全局支配，用到块号的满射的非空纤维表达顶点划分，并要求合格的划分块数与论文下界表达式的取值拥有同一个可达到的最大值。目标覆盖猜想中的全部部数和部大小。",
+      "credit": "Marcin Anholcer、Nazli Besharati、Doost Ali Mojdeh 和 Mohammad Reza Samadzadeh 在《图中的全局联盟》第四版提出猜想 54。他们在命题 6 证明一般下界，在观察 5 和定理 7 分别确定二部和三部情形的精确值，并在推论 18 给出到普通联盟数的归约。",
+      "motivation": "这个猜想问完全多部图的顶点能分成多少个块，同时让每一块都能找到另一块，使两块的并集支配原图和补图。若公式成立，至少两个非空完全图的不交并的普通联盟数也随之确定。",
+      "statement": "任取整数 $m\\ge 2$ 和整数序列 $n_1\\ge \\cdots\\ge n_m\\ge 1$，记 $G=K_{n_1,\\ldots,n_m}$ 为各部大小依次为这些数的完全多部图。猜想断言\n$$\n\\operatorname{GC}(G)=\n\\max_{\\substack{1\\le t\\le m\\\\ t\\le n_m}}\n\\left(t+\\sum_{i=1}^{t}(n_i-t+1)\\right),\n$$\n其中最大值对满足条件的整数 $t$ 取。",
+      "title": "完全多部图的全局联盟数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015429-4CA0-GlobalCoalitionNumbersOfCompleteMultipartiteGraphs",
+  "review_scope": {
+    "boundary_cases": "The formula index one is always feasible, and a minimum size of one forces that choice. The index equal to the number of parts is admitted exactly when each part is at least that large. The case of two parts and all equal part sizes is retained along with the rest of the original family.",
+    "correspondence": {
+      "conclusion": "The largest admissible number of partition blocks equals the largest value of the explicit expression in Proposition 6. Each maximum must belong to its defining set and dominate every other value of that set.",
+      "correspondence": "A dependent pair labels a vertex by its part and its position in that part. The fibers of a surjective label map give the blocks, and a distinct partner makes the union meet all parts. The formula sums over the first chosen number of parts using zero based indices.",
+      "definitions": "The closed neighborhood definition of domination and the same vertex set convention for the complement are on page two. Definitions 1 and 2 on page three fix the coalition and partition rules. Page four identifies global domination with meeting every part in the family under study.",
+      "hypotheses": "The number of parts is an integer at least two. Each part has positive integer size, and the parts are listed in nonincreasing order. These assumptions exactly match the natural number inequalities used by the target.",
+      "reviewer": "site-review-et2W0OrTGXR3qNMjsk_gCw-pvTMJAM_mZcSJWKhY_54",
+      "scope": "The target covers the full range of Conjecture 54. Observation 5 and Theorem 7 settle the two and three part cases. Corollary 18 identifies the equivalent ordinary coalition formulation on disjoint unions of at least two cliques.",
+      "source_statement": "In Section 7 on page 29 of arXiv version four, Conjecture 54 asks for equality with the lower bound of Proposition 6 for every complete multipartite graph with at least two parts. The page six remark after Theorem 7 states the same question."
+    },
+    "dependencies": "The target imports Mathlib for natural numbers, finite indices and sums, sets, and greatest elements. Its mathematical interpretation uses the source definitions and the transversal criterion. Proposition 6 supplies the cited lower bound, and Corollary 18 supplies the alternate formulation.",
+    "domains": "All vertex sets are finite dependent sums of finite sets. All positive integer input sizes and feasible indices can be represented as natural numbers. Neither equal sizes nor singleton parts are excluded.",
+    "nonvacuity": "The vertex set has at least two nonempty parts. One part versus the union of the remaining parts gives a two block global coalition partition. The formula has a value at index one. The partition sizes are bounded by the number of vertices, and the formula indices form a finite set.",
+    "preparer": "site-publication-f4ffb768f02224fd8bf595bad3124b35112e7635",
+    "reviewer": "site-review-et2W0OrTGXR3qNMjsk_gCw-pvTMJAM_mZcSJWKhY_54",
+    "source_sha256": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca",
+    "target_digest": "6197f699783753cfe5cca371419f075009b2cbee96d81c9c00ffc7076c0f7583"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Nazli Besharati",
+      "Doost Ali Mojdeh",
+      "Mohammad Reza Samadzadeh"
+    ],
+    "locator": "Global coalitions in graphs, arXiv preprint version 4, Section 7, Conjecture 54, page 29.",
+    "path": "README.md",
+    "prior_credit": "Anholcer, Besharati, Mojdeh and Samadzadeh state the conjecture in the fourth arXiv version. They prove the general lower bound, determine the bipartite and tripartite cases, and give the reduction via graph complementation.",
+    "revision": "f4ffb768f02224fd8bf595bad3124b35112e7635",
+    "sha256": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca"
+  },
+  "source_digest": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca",
+  "sources": {
+    "README.md": {
+      "sha256": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (partSize : Fin m → ℕ),\n    2 ≤ m →\n    (∀ i : Fin m, 1 ≤ partSize i) →\n    (∀ i j : Fin m, i ≤ j → partSize j ≤ partSize i) →\n    let Vertex : Type := Σ i : Fin m, Fin (partSize i)\n    let isTransversal : Set Vertex → Prop := fun A =>\n      ∀ i : Fin m, ∃ x : Fin (partSize i), (⟨i, x⟩ : Vertex) ∈ A\n    let partitionSizes : Set ℕ :=\n      {k | ∃ blockOf : Vertex → Fin k,\n        Function.Surjective blockOf ∧\n        ∀ a : Fin k,\n          ¬ isTransversal {v | blockOf v = a} ∧\n          ∃ b : Fin k, b ≠ a ∧\n            isTransversal ({v | blockOf v = a} ∪ {v | blockOf v = b})}\n    let boundValues : Set ℕ :=\n      {r | ∃ t : ℕ, 1 ≤ t ∧ t ≤ m ∧ (∀ i : Fin m, t ≤ partSize i) ∧\n        r = t + Finset.sum\n          ((Finset.univ : Finset (Fin m)).filter (fun i => i.val < t))\n          (fun i => partSize i - t + 1)}\n    ∃ maximum : ℕ, IsGreatest partitionSizes maximum ∧ IsGreatest boundValues maximum\n",
+    "state": "preparing",
+    "target_digest": "6197f699783753cfe5cca371419f075009b2cbee96d81c9c00ffc7076c0f7583"
+  },
+  "target_id": "proposition"
+}
