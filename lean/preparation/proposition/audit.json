@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count may be exactly two. Parts may have equal sizes or size one, since the Lean hypotheses use weak inequalities.",
+      "clause": "part-sizes",
+      "conclusion": "Every tuple satisfying all three inequalities lies in the scope of the equality of maxima stated at the end of the target.",
+      "definitions": "The finite index type has one position per part, with positions ordered from zero up. The size map assigns a natural number to each such position.",
+      "dependencies": "Section 1 and Proposition 6 supply the notation for the family and the order of its sizes. The target uses the natural order and the standard order on finite indices.",
+      "hypotheses": "The three implications impose a minimum count of two, positive sizes, and weakly decreasing sizes for all ordered index pairs.",
+      "nonvacuity": "For every allowed part count the tuple with every size equal to one satisfies positivity and the ordering requirement.",
+      "quantifiers": "The first two universal binders cover every allowable part count and every complete tuple of part sizes.",
+      "scope_and_credit": "Proposition 6 and Conjecture 54 in the cited fourth version use the same ordered complete multipartite family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton parts have one vertex in the dependent fiber, and different parts with equal sizes retain their distinct labels.",
+      "clause": "complete-multipartite-vertices",
+      "conclusion": "The representation supplies the entire vertex set and all of its part memberships for the transversal and partition conditions that follow.",
+      "definitions": "The dependent pair type has precisely the prescribed number of vertices in each fiber of its part projection. Different part indices determine the edges of the intended graph.",
+      "dependencies": "Section 1.1 fixes the simple, finite, undirected graph convention. Page four reduces the relevant graph property to part membership.",
+      "hypotheses": "Each fiber is nonempty by positivity. The frozen assumptions give adjacency exactly between distinct vertices in different parts.",
+      "nonvacuity": "Each nonempty part contributes at least one actual vertex, and at least two different part labels are present.",
+      "quantifiers": "The graph is determined for each ordered size tuple, with one vertex for each choice of a part and a position within it.",
+      "scope_and_credit": "The vertex labeling represents the complete multipartite graphs from Conjecture 54 up to relabeling of vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one vertex part requires its vertex in any transversal. With exactly two parts, meeting each still dominates the original graph and the complement.",
+      "clause": "global-domination",
+      "conclusion": "The Lean transversal predicate is equivalent in both directions to global domination on this graph family.",
+      "definitions": "The complement is a disjoint union of cliques on the parts, so a set dominates it exactly when the set meets each part. Meeting all parts also dominates the original graph because there are at least two parts.",
+      "dependencies": "The correspondence uses closed neighborhoods from Section 1.1 and the explicit characterization of transversals immediately before Proposition 6.",
+      "hypotheses": "The equivalence uses the cross part adjacency rule, the common vertex set of a graph and its complement, and at least two nonempty parts.",
+      "nonvacuity": "The full vertex set is a transversal because every part has a vertex. A set supported on just the first part misses another nonempty part.",
+      "quantifiers": "A vertex subset meets every finite part index if some vertex with that index belongs to the subset.",
+      "scope_and_credit": "The characterization on page four is due to the paper authors and applies to all inputs of the frozen conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive size vertex domain rules out a map to the empty label type. A single block would contain all vertices, and the coalition condition rules it out.",
+      "clause": "nonempty-partition",
+      "conclusion": "The labeled fibers give a partition into exactly the candidate count of classes, and any such partition admits a labeling of this form.",
+      "definitions": "An individual block is the fiber of its label. Totality covers every vertex, distinct labels give disjoint fibers, and surjectivity makes every fiber nonempty.",
+      "dependencies": "The construction uses the standard equivalence between finite labeled partitions and surjective maps. The source requires a vertex partition in Definition 2.",
+      "hypotheses": "The map has the full dependent pair vertex type as domain. Surjectivity ensures each of its finite labels is used.",
+      "nonvacuity": "The entire first part and the union of all remaining parts yield two nonempty fibers of a map to two labels.",
+      "quantifiers": "For each candidate natural block count there must exist a map from every vertex to one of exactly that many block labels.",
+      "scope_and_credit": "The labeling implements Definition 2 for the chosen vertex type without imposing restrictions on how vertices are distributed among blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton can have a partner like any other nontransversal fiber. At least two fibers are required for any eligible partition.",
+      "clause": "coalition-partners",
+      "conclusion": "Every fiber forms a global coalition with some distinct fiber, which is precisely the per block eligibility condition of the source.",
+      "definitions": "Different fibers are disjoint. The universal condition makes both partner fibers nontransversal, and the union condition makes their joint set a transversal.",
+      "dependencies": "Definitions 1 and 2 give the global coalition and partition conditions. The paper’s transversal equivalence converts those conditions into membership tests.",
+      "hypotheses": "Surjectivity supplies actual nonempty classes. The inequality on the partner label guarantees it is a different class of that same partition.",
+      "nonvacuity": "The first part and the remaining parts each miss a part, and their union includes all vertices. Thus these two fibers can serve as each other’s partners.",
+      "quantifiers": "For every label the target demands a nontransversal fiber and existentially selects another label in the same partition.",
+      "scope_and_credit": "The target follows the paper authors’ global coalition partition convention, including the requirement that each block has a distinct partner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included. A smallest part of size one leaves that index alone. The index equal to the part count is included when all parts are large enough.",
+      "clause": "feasible-formula-indices",
+      "conclusion": "The witness indices in Lean are exactly the integers in the maximization range in Proposition 6.",
+      "definitions": "The last part is a smallest part by the descending order. Being at most its size is equivalent to being at most the size of every indexed part.",
+      "dependencies": "This step uses the sorting assumption and the feasible range printed in Proposition 6. The statement there treats its indices as integers counting selected parts.",
+      "hypotheses": "The target enforces a positive index bounded above by the part count and by each individual part size.",
+      "nonvacuity": "Index one always passes the three tests because there are at least two parts and every size is positive.",
+      "quantifiers": "A formula value is witnessed by some natural number index satisfying every displayed bound on the maximization.",
+      "scope_and_credit": "The range comes from Proposition 6 as stated. Its immediately following construction remark says that its extra boundary candidate never raises the maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the value is the largest part size plus one. A selected part whose size equals the index contributes one.",
+      "clause": "formula-summands",
+      "conclusion": "A number lies in the Lean value set precisely when it is an instance of the displayed expression at an admissible index.",
+      "definitions": "The zero based filter selects the first parts in order. Each selected part contributes its size minus the index plus one, and the index is added to the sum.",
+      "dependencies": "The expression is the one printed in Proposition 6. The target uses a finite sum over the filtered full set of part indices.",
+      "hypotheses": "The index does not exceed the part count or any part size, so every subtraction gives the ordinary nonnegative difference.",
+      "nonvacuity": "Every admissible index gives a well defined natural number, and the index one gives an explicit value in the set.",
+      "quantifiers": "For each feasible index the target takes one sum over exactly the initial segment of part indices of that length.",
+      "scope_and_credit": "The summand and outer addition reproduce the lower bound of Proposition 6 whose exactness is asserted by Conjecture 54.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument still compares both attained maxima when only one formula index is feasible or when several indices give equal values.",
+      "clause": "equality-of-attained-maxima",
+      "conclusion": "The same attained number is maximal in both sets, which asserts the equality with the lower bound asked for in Section 7.",
+      "definitions": "Each greatest element predicate requires membership of its value and an upper bound on every member. The partition set uses the number of eligible blocks.",
+      "dependencies": "Definition 2 supplies the left extremum, Proposition 6 supplies the expression for the right extremum, and Mathlib supplies the greatest element predicate.",
+      "hypotheses": "The sets are the eligible partition counts and the values at the feasible indices. Both have members for every tuple in the conjecture.",
+      "nonvacuity": "The two block partition and index one give members of the two sets. Finite vertex count bounds the partition sizes, and the index set is finite.",
+      "quantifiers": "For each allowed size tuple there must be one natural number that satisfies both greatest element predicates.",
+      "scope_and_credit": "This is the full positive equality conjectured by the four authors in version four. The exact cases in Observation 5 and Theorem 7 give partial coverage.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46f184b4feab9685b94bfff6dcb73d174d0bc223c9b5339aa9ecc86a1dff3b92",
+  "repository": "lean4human/L4H-20261211-015429-4CA0-GlobalCoalitionNumbersOfCompleteMultipartiteGraphs",
+  "reviewer_operation": "site-review-et2W0OrTGXR3qNMjsk_gCw-pvTMJAM_mZcSJWKhY_54",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper states the same conjecture after Theorem 7 on page six and as Conjecture 54 on page twenty nine. The frozen statement expands the complete lower bound of Proposition 6, including its feasible index range and all summands. The frozen assumptions reproduce the definitions on pages two and three and the transversal criterion on page four. The target covers every admissible tuple, all eligible partitions, all candidate values, and the equality of the two attained maxima. The disjoint union formulation following Conjecture 54 is equivalent by Corollary 18.",
+  "source_digest": "fee55160052208cd4b2667ea1b0bcaf045113ec960c349b0a7ba415ac9a274ca",
+  "target_id": "proposition"
+}
